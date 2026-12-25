@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "agent-session-reaper": {
+      "command": "python3",
+      "args": [
+        "-m",
+        "agent_session_reaper.cli",
+        "mcp"
+      ],
+      "env": {
+        "PYTHONPATH": "src"
+      }
+    }
+  }
+}

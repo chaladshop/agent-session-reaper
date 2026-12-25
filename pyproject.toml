@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chaladshop-agent-session-reaper"
+version = "1.0.0"
+description = "Fail-closed AI coding-agent session scanner, dry-run reaper & 5-tool stdio MCP server for idle/runaway Claude Code, Codex, Cursor, Aider & MCP workers. Zero dependencies."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+authors = [{name = "Chaladshop AI Tools", email = "hello@chaladshop.store"}]
+keywords = ["ai-agents", "mcp", "claude-code", "codex", "process-reaper", "observability", "sarif", "devops"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Monitoring",
+    "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://www.chaladshop.store"
+Repository = "https://github.com/chaladshop/agent-session-reaper"
+Issues = "https://github.com/chaladshop/agent-session-reaper/issues"
+
+[project.scripts]
+chaladshop-agent-session-reaper = "agent_session_reaper.cli:main"
+agent-session-reaper = "agent_session_reaper.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

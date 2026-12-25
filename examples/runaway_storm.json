@@ -1,0 +1,127 @@
+{
+  "snapshot_name": "runaway_agent_storm",
+  "processes": [
+    {
+      "pid": 1,
+      "ppid": 0,
+      "uid": 0,
+      "comm": "systemd",
+      "cmdline": "/sbin/init",
+      "exe": "/sbin/init",
+      "state": "S",
+      "cpu_pct": 0.1,
+      "rss_mb": 18.0,
+      "elapsed_min": 9000.0,
+      "start_time": "1"
+    },
+    {
+      "pid": 820,
+      "ppid": 1,
+      "uid": 0,
+      "comm": "sshd",
+      "cmdline": "sshd: /usr/sbin/sshd -D",
+      "exe": "/usr/sbin/sshd",
+      "state": "S",
+      "cpu_pct": 0.0,
+      "rss_mb": 14.0,
+      "elapsed_min": 8990.0,
+      "start_time": "12"
+    },
+    {
+      "pid": 31001,
+      "ppid": 1,
+      "comm": "node",
+      "cmdline": "node /usr/local/bin/claude --api-key example_token_value_1234567890",
+      "exe": "/usr/bin/node",
+      "state": "R",
+      "cpu_pct": 99.1,
+      "rss_mb": 2650.0,
+      "elapsed_min": 215.0,
+      "start_time": "5001"
+    },
+    {
+      "pid": 31002,
+      "ppid": 1,
+      "comm": "node",
+      "cmdline": "node /usr/local/bin/claude --resume sprint-1",
+      "exe": "/usr/bin/node",
+      "state": "S",
+      "cpu_pct": 0.3,
+      "rss_mb": 410.0,
+      "elapsed_min": 190.0,
+      "start_time": "5002"
+    },
+    {
+      "pid": 31003,
+      "ppid": 30000,
+      "comm": "node",
+      "cmdline": "node /usr/local/bin/claude --resume sprint-2",
+      "exe": "/usr/bin/node",
+      "state": "S",
+      "cpu_pct": 0.2,
+      "rss_mb": 395.0,
+      "elapsed_min": 165.0,
+      "start_time": "5003"
+    },
+    {
+      "pid": 31004,
+      "ppid": 30000,
+      "comm": "node",
+      "cmdline": "node /usr/local/bin/claude --resume sprint-3",
+      "exe": "/usr/bin/node",
+      "state": "S",
+      "cpu_pct": 0.5,
+      "rss_mb": 380.0,
+      "elapsed_min": 140.0,
+      "start_time": "5004"
+    },
+    {
+      "pid": 31005,
+      "ppid": 30000,
+      "comm": "node",
+      "cmdline": "node /usr/local/bin/claude --resume sprint-4",
+      "exe": "/usr/bin/node",
+      "state": "S",
+      "cpu_pct": 0.4,
+      "rss_mb": 360.0,
+      "elapsed_min": 115.0,
+      "start_time": "5005"
+    },
+    {
+      "pid": 31006,
+      "ppid": 30000,
+      "comm": "node",
+      "cmdline": "node /usr/local/bin/claude --active-task",
+      "exe": "/usr/bin/node",
+      "state": "S",
+      "cpu_pct": 6.2,
+      "rss_mb": 310.0,
+      "elapsed_min": 12.0,
+      "start_time": "5006"
+    },
+    {
+      "pid": 31007,
+      "ppid": 1,
+      "comm": "node",
+      "cmdline": "node /opt/mcp/mcp-server-github --stdio",
+      "exe": "/usr/bin/node",
+      "state": "S",
+      "cpu_pct": 0.1,
+      "rss_mb": 290.0,
+      "elapsed_min": 130.0,
+      "start_time": "5007"
+    },
+    {
+      "pid": 31008,
+      "ppid": 30000,
+      "comm": "codex",
+      "cmdline": "codex --auto-edit",
+      "exe": "/usr/local/bin/codex",
+      "state": "Z",
+      "cpu_pct": 0.0,
+      "rss_mb": 14.0,
+      "elapsed_min": 95.0,
+      "start_time": "5008"
+    }
+  ]
+}

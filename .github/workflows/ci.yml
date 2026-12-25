@@ -1,0 +1,40 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit, red-team safety, CLI & MCP tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+      - name: Run self-test and fail-closed example gates
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m agent_session_reaper.cli self-test
+          python -m agent_session_reaper.cli scan --snapshot examples/healthy_sessions.json --json
+          python -m agent_session_reaper.cli reap --snapshot examples/runaway_storm.json --json
+          python -m agent_session_reaper.cli explain ASR002
+          python -m agent_session_reaper.cli scaffold-policy --profile strict_audit > /tmp/strict_reaper_policy.json
+          python -m agent_session_reaper.cli policy-check /tmp/strict_reaper_policy.json
+          if python -m agent_session_reaper.cli scan --snapshot examples/runaway_storm.json; then
+            echo "ERROR: expected runaway_storm.json to fail closed"
+            exit 1
+          fi
+          if python -m agent_session_reaper.cli policy-check examples/weak_policy.json; then
+            echo "ERROR: expected weak_policy.json to fail closed"
+            exit 1
+          fi
+      - name: Verify stdio MCP JSON-RPC handshake
+        env:
+          PYTHONPATH: src
+        run: |
+          printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"ci","version":"1.0"}}}\n{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}\n' | python -m agent_session_reaper.cli mcp

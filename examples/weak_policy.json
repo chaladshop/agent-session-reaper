@@ -1,0 +1,13 @@
+{
+  "profile": "unsafe_custom",
+  "dry_run_default": false,
+  "require_checkpoint": false,
+  "grace_seconds": 0,
+  "allow_sigkill_escalation": true,
+  "allow_kill_process_group": true,
+  "max_idle_minutes": 1,
+  "max_cpu_pct": 5,
+  "max_rss_mb": 32,
+  "max_reap_per_run": 500,
+  "allowlist_names": []
+}

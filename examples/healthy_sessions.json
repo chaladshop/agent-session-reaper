@@ -1,0 +1,55 @@
+{
+  "snapshot_name": "healthy_workstation",
+  "processes": [
+    {
+      "pid": 1,
+      "ppid": 0,
+      "uid": 0,
+      "comm": "systemd",
+      "cmdline": "/sbin/init",
+      "exe": "/sbin/init",
+      "state": "S",
+      "cpu_pct": 0.1,
+      "rss_mb": 16.0,
+      "elapsed_min": 4200.0,
+      "start_time": "1"
+    },
+    {
+      "pid": 1200,
+      "ppid": 1,
+      "uid": 0,
+      "comm": "sshd",
+      "cmdline": "sshd: /usr/sbin/sshd -D",
+      "exe": "/usr/sbin/sshd",
+      "state": "S",
+      "cpu_pct": 0.0,
+      "rss_mb": 12.4,
+      "elapsed_min": 4199.0,
+      "start_time": "10"
+    },
+    {
+      "pid": 22100,
+      "ppid": 22000,
+      "comm": "node",
+      "cmdline": "node /usr/local/bin/claude --project api",
+      "exe": "/usr/bin/node",
+      "state": "S",
+      "cpu_pct": 8.4,
+      "rss_mb": 265.0,
+      "elapsed_min": 14.0,
+      "start_time": "1001"
+    },
+    {
+      "pid": 22101,
+      "ppid": 22100,
+      "comm": "python3",
+      "cmdline": "python3 -m agent_session_reaper.cli mcp",
+      "exe": "/usr/bin/python3",
+      "state": "S",
+      "cpu_pct": 0.8,
+      "rss_mb": 42.0,
+      "elapsed_min": 14.0,
+      "start_time": "1002"
+    }
+  ]
+}
