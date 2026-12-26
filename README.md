@@ -1,5 +1,9 @@
 # agent-session-reaper
 
+[![agent-session-reaper 30s narrated HD demo](https://www.chaladshop.store/demos/media/demo-agent-session-reaper.gif)](https://www.chaladshop.store/demos/media/demo-agent-session-reaper.mp4)
+
+> **[Watch the 30-second narrated 1280×720 HD demo (with audio) ↗](https://www.chaladshop.store/demos/media/demo-agent-session-reaper.mp4)** · **[Threat Model](THREAT_MODEL.md)** · **[Live Hosted MCP](https://www.chaladshop.store/mcp/reaper)**
+
 **Fail-closed AI coding-agent session scanner, dry-run reaper & 5-tool stdio MCP server for idle, orphaned, and 99%-CPU Claude Code, Codex, Cursor, Aider & MCP workers.**
 
 Stop ghost coding-agent sessions and leaked stdio MCP child processes from silently burning 99% CPU, battery, RAM, and API quotas in the background. Built with **Python >=3.11 stdlib only** — zero external dependencies, offline-first, zero telemetry, MIT licensed.
